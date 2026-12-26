@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Photo booth</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+    :root {
+      --bg: #241d17;
+      --cream: #f4ead8;
+      --gold: #d8c298;
+      --ink: #1e1812;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--cream);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 12px;
+    }
+    .phone {
+      width: 100%;
+      max-width: 440px;
+      background: #2b221a;
+      border: 2px solid #594838;
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+      display: flex;
+      flex-direction: column;
+      min-height: 92vh;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      background: #211913;
+      border-bottom: 1px solid #4a3b2e;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    button {
+      touch-action: manipulation;
+      user-select: none;
+    }
+    .nav-btn {
+      background: #3b2f24;
+      color: var(--cream);
+      border: 1px solid #6b5644;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .nav-btn.selected {
+      background: var(--gold);
+      color: var(--ink);
+      border-color: var(--gold);
+    }
+    .screen {
+      display: none;
+      flex: 1;
+      padding: 16px;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .screen.active { display: flex; }
+    .hero-title {
+      text-align: center;
+      font-size: 1.55rem;
+      font-weight: 900;
+      line-height: 1.2;
+      color: var(--cream);
+      margin-top: 6px;
+    }
+    .ticket-box {
+      background: var(--cream);
+      color: var(--ink);
+      border-radius: 14px;
+      padding: 18px;
+      border: 2px dashed #8e7656;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .name-input {
+      width: 100%;
+      text-align: center;
+      font-size: 1.15rem;
+      font-weight: 800;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 2px solid #b99e78;
+      background: #fffaf0;
+      color: var(--ink);
+    }
+    .dots { display: flex; gap: 12px; }
+    .dot {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 3px solid #fff;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .ready-btn {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 2px solid var(--ink);
+      background: #e6c88a;
+      color: var(--ink);
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .layout-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .layout-card {
+      background: #3a2f25;
+      border: 2px solid #5c4a3a;
+      border-radius: 14px;
+      padding: 14px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      touch-action: manipulation;
+    }
+    .layout-card.selected { border-color: var(--gold); background: #4b3c2f; }
+    .mini-1x4 {
+      width: 58px;
+      height: 150px;
+      border: 3px solid var(--cream);
+      display: grid;
+      grid-template-rows: repeat(4, 1fr);
+      gap: 4px;
+      padding: 4px;
+    }
+    .mini-2x3 {
+      width: 112px;
+      height: 120px;
+      border: 3px solid var(--cream);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: repeat(3, 1fr);
+      gap: 4px;
+      padding: 4px;
+    }
+    .mini-1x4 div, .mini-2x3 div { background: rgba(244,234,216,0.35); border-radius: 2px; }
+    .pack-card {
+      background: #3a2f25;
+      border: 2px solid #5c4a3a;
+      border-radius: 14px;
+      padding: 12px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      touch-action: manipulation;
+    }
+    .pack-card.selected { border-color: var(--gold); }
+    .swatches-row { display: flex; gap: 4px; }
+    .swatches-row span { width: 18px; height: 28px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.25); }
+    .frames-carousel {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      scroll-snap-type: x mandatory;
+    }
+    .frame-item {
+      min-width: 140px;
+      scroll-snap-align: center;
+      border-radius: 14px;
+      padding: 10px;
+      border: 3px solid transparent;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: #3a2f25;
+      touch-action: manipulation;
+    }
+    .frame-item.selected { border-color: var(--gold); }
+    .frame-preview {
+      height: 220px;
+      border-radius: 10px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      justify-content: space-between;
+    }
+    .frame-slot { flex: 1; background: rgba(255,255,255,0.82); border-radius: 5px; }
+    .dots-nav { display: flex; justify-content: center; gap: 6px; }
+    .dots-nav span { width: 7px; height: 7px; border-radius: 50%; background: #6b5848; }
+    .dots-nav span.active { background: var(--gold); }
+    .booth-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+    .single-stage {
+      position: relative;
+      background: #140f0b;
+      padding: 8px;
+      border-radius: 14px;
+      border: 2px solid var(--gold);
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+    }
+    .single-stage video, .single-stage canvas {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+    }
+    .mirror { transform: scaleX(-1); }
+    .prop-badge {
+      position: absolute;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 2.4rem;
+      z-index: 4;
+      pointer-events: none;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.45);
+    }
+    .countdown-overlay {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 4.2rem;
+      font-weight: 900;
+      color: #fff;
+      background: rgba(0,0,0,0.35);
+      z-index: 5;
+      pointer-events: none;
+    }
+    .flash-overlay {
+      position: absolute;
+      inset: 0;
+      background: #fff;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 6;
+      transition: opacity 0.12s;
+    }
+    .automat-bar {
+      background: var(--cream);
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 8px 10px;
+      text-align: center;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+    .tool-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      align-items: center;
+    }
+    .prop-btn {
+      min-width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2px solid #6b5644;
+      background: #3a2f25;
+      color: #fff;
+      font-size: 1.1rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .prop-btn.active { border-color: var(--gold); background: #5a4635; }
+    .strip-wrap {
+      background: #1a140f;
+      border-radius: 16px;
+      padding: 10px;
+      display: flex;
+      justify-content: center;
+      border: 1.5px solid #594838;
+    }
+    canvas#finalCanvas {
+      width: 100%;
+      max-width: 300px;
+      height: auto;
+      border-radius: 10px;
+      touch-action: none;
+    }
+    .shots-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .shot-tile {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .shot-tile.used { border-color: var(--gold); }
+    .shot-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .mode-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .stickers-tray { display: flex; gap: 8px; overflow-x: auto; padding: 6px 0; }
+    .sticker-chip {
+      background: #3d3126;
+      border: 1.5px solid #6b5644;
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      flex-shrink: 0;
+      touch-action: manipulation;
+    }
+    .footer-actions { display: flex; gap: 8px; margin-top: auto; }
+    .btn-primary {
+      flex: 1;
+      padding: 12px;
+      border-radius: 12px;
+      border: none;
+      background: var(--gold);
+      color: var(--ink);
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .btn-secondary {
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #6b5644;
+      background: #3a2f25;
+      color: var(--cream);
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .hint { font-size: 0.78rem; color: #cbb9a4; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="phone">
+    <div class="topbar">
+      <button type="button" class="nav-btn" id="backBtn">← back</button>
+      <span id="stepLabel">1/6 • START</span>
+      <button type="button" class="nav-btn" id="uploadTrigger">+ photos</button>
+      <input type="file" id="fileInput" accept="image/*" multiple style="display:none;" />
+    </div>
+
+    <!-- 1. START -->
+    <section class="screen active" id="screen-start">
+      <div class="hero-title">Photo booth</div>
+      <div class="ticket-box">
+        <input class="name-input" id="noteInput" value="Sweet moments ★" maxlength="24" placeholder="Note on strip..." />
+        <div class="dots">
+          <div class="dot" data-col="#e6c88a" style="background:#e6c88a;"></div>
+          <div class="dot" data-col="#d95c5c" style="background:#d95c5c;"></div>
+          <div class="dot" data-col="#e8a4b8" style="background:#e8a4b8;"></div>
+          <div class="dot" data-col="#9ec5d6" style="background:#9ec5d6;"></div>
+        </div>
+        <button type="button" class="ready-btn" id="readyBtn">START ▷</button>
+      </div>
+      <div class="hint">Single camera or upload photos from your device</div>
+    </section>
+
+    <!-- 2. LAYOUT -->
+    <section class="screen" id="screen-layout">
+      <div class="hero-title">Choose your layout</div>
+      <div class="layout-grid">
+        <div class="layout-card selected" data-layout="1x4">
+          <div class="mini-1x4"><div></div><div></div><div></div><div></div></div>
+          <strong>1 × 4</strong>
+        </div>
+        <div class="layout-card" data-layout="2x3">
+          <div class="mini-2x3"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+          <strong>2 × 3</strong>
+        </div>
+      </div>
+      <div class="footer-actions">
+        <button type="button" class="btn-primary" id="toPacksBtn">NEXT ▷</button>
+      </div>
+    </section>
+
+    <!-- 3. THEME PACK -->
+    <section class="screen" id="screen-packs">
+      <div class="hero-title">PICK A THEME PACK</div>
+      <div class="pack-card selected" data-pack="simple">
+        <div><strong>Simple</strong><div class="hint">SOLID COLORS • 7</div></div>
+        <div class="swatches-row">
+          <span style="background:#f4ead8;"></span>
+          <span style="background:#e8d5d5;"></span>
+          <span style="background:#d5e3e8;"></span>
+          <span style="background:#241d17;"></span>
+        </div>
+      </div>
+      <div class="pack-card" data-pack="patterns">
+        <div><strong>Patterns</strong><div class="hint">PRINTS • SCENES • 11</div></div>
+        <div class="swatches-row">
+          <span style="background:#f6e8d5;"></span>
+          <span style="background:#c9a68a;"></span>
+          <span style="background:#8a9b8e;"></span>
+        </div>
+      </div>
+      <div class="pack-card" data-pack="collage">
+        <div><strong>Collage</strong><div class="hint">THEMED LAYOUTS • 13</div></div>
+        <div class="swatches-row">
+          <span style="background:#6b2d3b;"></span>
+          <span style="background:#8ca38b;"></span>
+          <span style="background:#556b7d;"></span>
+        </div>
+      </div>
+      <div class="footer-actions">
+        <button type="button" class="btn-primary" id="toFramesBtn">NEXT ▷</button>
+      </div>
+    </section>
+
+    <!-- 4. FRAMES -->
+    <section class="screen" id="screen-frames">
+      <div class="hero-title">Pick your fav frames! 🩷</div>
+      <div class="frames-carousel" id="framesCarousel"></div>
+      <div class="dots-nav" id="frameDots"></div>
+      <div class="footer-actions">
+        <button type="button" class="btn-primary" id="toBoothBtn">NEXT ▷</button>
+      </div>
+    </section>
+
+    <!-- 5. BOOTH -->
+    <section class="screen" id="screen-booth">
+      <div class="booth-meta">
+        <span id="shotProgress">0 / 4</span>
+        <span id="camStatus">Ready</span>
+      </div>
+      <div class="single-stage">
+        <video id="videoCam" playsinline autoplay muted class="mirror" style="display:none;"></video>
+        <canvas id="fallbackCanvas" width="640" height="480"></canvas>
+        <div class="prop-badge" id="propBadge"></div>
+        <div class="countdown-overlay" id="countdown">3</div>
+        <div class="flash-overlay" id="flash"></div>
+      </div>
+      <div class="automat-bar">PHOTO AUTOMAT — look at lens • hold your pose</div>
+
+      <div class="tool-row">
+        <button type="button" class="nav-btn" id="camToggleBtn">Camera On</button>
+        <button type="button" class="nav-btn" id="flipBtn">Flip</button>
+        <button type="button" class="prop-btn active" data-prop="none">✕</button>
+        <button type="button" class="prop-btn" data-prop="hearts">🩷</button>
+        <button type="button" class="prop-btn" data-prop="ears">🐰</button>
+        <button type="button" class="prop-btn" data-prop="stars">✦</button>
+        <button type="button" class="prop-btn" data-prop="glasses">🕶️</button>
+      </div>
+
+      <div class="footer-actions">
+        <button type="button" class="btn-secondary" id="snapOneBtn">Snap 1</button>
+        <button type="button" class="btn-primary" id="startAutoBtn">Start Session ▶</button>
+      </div>
+    </section>
+
+    <!-- 6. EDIT & SAVE -->
+    <section class="screen" id="screen-edit">
+      <div class="booth-meta">
+        <span>Pick &amp; decorate</span>
+        <span id="pickedLabel">0 / 4</span>
+      </div>
+      <div class="strip-wrap">
+        <canvas id="finalCanvas" width="420" height="980"></canvas>
+      </div>
+      <div class="shots-grid" id="shotsGrid"></div>
+
+      <div class="tool-row" id="filterRow">
+        <button type="button" class="nav-btn selected" data-filter="original">ORIGINAL</button>
+        <button type="button" class="nav-btn" data-filter="mono">MONO</button>
+        <button type="button" class="nav-btn" data-filter="peach">PEACH</button>
+        <button type="button" class="nav-btn" data-filter="automat">AUTOMAT</button>
+      </div>
+
+      <div class="mode-tabs">
+        <button type="button" class="btn-secondary" id="tabStickers">Stickers</button>
+        <button type="button" class="btn-secondary" id="tabDraw">Draw</button>
+      </div>
+      <div class="stickers-tray" id="stickersTray">
+        <div class="sticker-chip" data-st="🩷">🩷</div>
+        <div class="sticker-chip" data-st="🌸">🌸</div>
+        <div class="sticker-chip" data-st="🐰">🐰</div>
+        <div class="sticker-chip" data-st="🐶">🐶</div>
+        <div class="sticker-chip" data-st="✦">✦</div>
+        <div class="sticker-chip" data-st="🎀">🎀</div>
+        <div class="sticker-chip" data-st="💌">💌</div>
+      </div>
+
+      <div class="footer-actions">
+        <button type="button" class="btn-secondary" id="undoBtn">Undo</button>
+        <button type="button" class="btn-primary" id="downloadBtn">SAVE PNG</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const screens = ["start", "layout", "packs", "frames", "booth", "edit"];
+    let stepIdx = 0;
+    let layoutMode = "1x4";
+    let selectedFrame = 0;
+    let facing = "user";
+    let stream = null;
+    let camLive = false;
+    let activeProp = "none";
+    let activeFilter = "original";
+    let drawMode = false;
+    let isDrawing = false;
+    let shots = [];
+    let chosenIndices = [];
+    let stickersPlaced = [];
+    let strokes = [];
+    let currentStroke = [];
+    let busy = false;
+    let tick = 0;
+
+    const FRAMES = [
+      { name: "orchid", bg: "#5d2434", border: "#e7b8c8", slot: "#fff4f7" },
+      { name: "jade", bg: "#5b7c69", border: "#d8eadc", slot: "#f5fbf6" },
+      { name: "gallery", bg: "#4e6473", border: "#e2d4b7", slot: "#faf5ea" },
+      { name: "bloom", bg: "#e8c8d2", border: "#ffffff", slot: "#fff9fb" },
+      { name: "shutter", bg: "#2b2623", border: "#d8c298", slot: "#f4ead8" },
+      { name: "scrapbook", bg: "#8c6d53", border: "#f4ead8", slot: "#fffaf0" }
+    ];
+
+    const $ = (id) => document.getElementById(id);
+    const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+    const propIcon = (p) => p === "hearts" ? "🩷" : p === "ears" ? "🐰" : p === "stars" ? "✦" : p === "glasses" ? "🕶️" : "";
+
+    function paintFallback(seed = 0) {
+      const c = $("fallbackCanvas");
+      const ctx = c.getContext("2d");
+      const w = c.width, h = c.height;
+      ctx.fillStyle = "#f4ead8";
+      ctx.fillRect(0, 0, w, h);
+      const yOff = Math.sin(tick * 0.06 + seed) * 8;
+      ctx.fillStyle = "#241d17";
+      ctx.font = "900 32px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("Photo booth", w / 2, h * 0.46 + yOff);
+      ctx.fillStyle = "#6b5644";
+      ctx.font = "700 18px sans-serif";
+      ctx.fillText("Demadagash.love", w / 2, h * 0.58 + yOff * 0.5);
+    }
+
+    setInterval(() => {
+      tick++;
+      if (!camLive && screens[stepIdx] === "booth") paintFallback(0);
+    }, 55);
+
+    function goTo(idx) {
+      stepIdx = Math.max(0, Math.min(screens.length - 1, idx));
+      screens.forEach((s, i) => $("screen-" + s).classList.toggle("active", i === stepIdx));
+      $("stepLabel").textContent = `${stepIdx + 1}/6 • ${screens[stepIdx].toUpperCase()}`;
+      if (screens[stepIdx] === "frames") renderFrames();
+      if (screens[stepIdx] === "booth") {
+        updateShotProgress();
+        paintFallback(0);
+        openCamera(false);
+      }
+      if (screens[stepIdx] === "edit") {
+        renderShotsGrid();
+        renderFinalCanvas();
+      }
+    }
+
+    $("backBtn").onclick = () => goTo(stepIdx - 1);
+    $("readyBtn").onclick = () => goTo(1);
+    $("toPacksBtn").onclick = () => goTo(2);
+    $("toFramesBtn").onclick = () => goTo(3);
+    $("toBoothBtn").onclick = () => goTo(4);
+
+    document.querySelectorAll(".dot").forEach(d => {
+      d.onclick = () => { $("readyBtn").style.background = d.dataset.col; };
+    });
+
+    document.querySelectorAll(".layout-card").forEach(c => {
+      c.onclick = () => {
+        document.querySelectorAll(".layout-card").forEach(x => x.classList.remove("selected"));
+        c.classList.add("selected");
+        layoutMode = c.dataset.layout;
+      };
+    });
+
+    document.querySelectorAll(".pack-card").forEach(c => {
+      c.onclick = () => {
+        document.querySelectorAll(".pack-card").forEach(x => x.classList.remove("selected"));
+        c.classList.add("selected");
+      };
+    });
+
+    function renderFrames() {
+      const car = $("framesCarousel");
+      const dots = $("frameDots");
+      car.innerHTML = "";
+      dots.innerHTML = "";
+      FRAMES.forEach((f, i) => {
+        const item = document.createElement("div");
+        item.className = "frame-item" + (i === selectedFrame ? " selected" : "");
+        item.innerHTML = `
+          <div class
