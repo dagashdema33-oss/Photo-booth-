@@ -12,10 +12,13 @@
       -webkit-tap-highlight-color: transparent;
     }
     :root {
-      --bg: #241d17;
+      --bg: #2a2119;
+      --wood: #5a4634;
       --cream: #f4ead8;
-      --gold: #e6c88a;
-      --ink: #1e1812;
+      --gold: #d9c39b;
+      --sage: #8da072;
+      --rose: #d96b6b;
+      --ink: #221912;
     }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -24,88 +27,94 @@
       min-height: 100vh;
       display: flex;
       justify-content: center;
-      padding: 12px;
+      padding: 10px;
     }
     .phone {
       width: 100%;
-      max-width: 440px;
-      background: #2b221a;
-      border: 2px solid #594838;
+      max-width: 430px;
+      background: #463628;
+      border: 2px solid #755d47;
       border-radius: 26px;
       overflow: hidden;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+      box-shadow: 0 22px 54px rgba(0,0,0,0.5);
       display: flex;
       flex-direction: column;
-      min-height: 92vh;
+      min-height: 94vh;
     }
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 14px;
-      background: #211913;
-      border-bottom: 1px solid #4a3b2e;
-      font-size: 0.85rem;
-      font-weight: 700;
+      padding: 11px 14px;
+      background: #33271d;
+      border-bottom: 1px solid #6b5440;
+      font-size: 0.82rem;
+      font-weight: 800;
       position: relative;
-      z-index: 10;
+      z-index: 30;
     }
-    button, .dot, .layout-card, .pack-card, .frame-item, .shot-tile, .sticker-chip {
+    button, .dot, .layout-card, .pack-card, .frame-item, .shot-tile, .sticker-chip, .filter-mini {
       touch-action: manipulation;
       user-select: none;
       cursor: pointer;
     }
-    .nav-btn {
-      background: #3b2f24;
+    .pill-btn {
+      background: #594534;
       color: var(--cream);
-      border: 1px solid #6b5644;
+      border: 1px solid #8a7058;
       border-radius: 999px;
-      padding: 7px 12px;
-      font-size: 0.78rem;
-      font-weight: 700;
+      padding: 6px 12px;
+      font-size: 0.76rem;
+      font-weight: 800;
     }
-    .nav-btn.selected {
-      background: var(--gold);
+    .pill-btn.active {
+      background: var(--cream);
       color: var(--ink);
-      border-color: var(--gold);
     }
     .screen {
       display: none;
       flex: 1;
-      padding: 16px;
+      padding: 14px;
       flex-direction: column;
-      gap: 14px;
-      position: relative;
-      z-index: 1;
+      gap: 12px;
     }
     .screen.active { display: flex; }
-    .hero-title {
+    .title-big {
       text-align: center;
-      font-size: 1.55rem;
+      font-size: 1.45rem;
       font-weight: 900;
-      line-height: 1.2;
+      line-height: 1.15;
       color: var(--cream);
-      margin-top: 6px;
     }
-    .ticket-box {
+    .sub-pill {
+      align-self: center;
+      background: #33271d;
+      border: 1px solid #755d47;
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+    }
+    .ticket {
       background: var(--cream);
       color: var(--ink);
-      border-radius: 14px;
-      padding: 18px;
-      border: 2px dashed #8e7656;
+      border-radius: 16px;
+      padding: 16px;
+      border: 2px dashed #8d7458;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
     }
-    .name-input {
+    .note-input {
       width: 100%;
       text-align: center;
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       font-weight: 800;
       padding: 10px 12px;
       border-radius: 10px;
-      border: 2px solid #b99e78;
+      border: 2px solid #bfa582;
       background: #fffaf0;
       color: var(--ink);
     }
@@ -113,162 +122,156 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 10px;
+      gap: 9px;
     }
     .dot {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       border: 3px solid #fff;
-      box-shadow: 0 3px 8px rgba(0,0,0,0.25);
+      box-shadow: 0 3px 8px rgba(0,0,0,0.22);
     }
-    .dot.active {
-      outline: 3px solid var(--ink);
-      transform: scale(1.08);
-    }
+    .dot.active { outline: 3px solid var(--ink); transform: scale(1.08); }
     .color-row {
       width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 800;
-    }
-    .color-row input[type="color"] {
-      width: 64px;
-      height: 36px;
-      border: 2px solid #8e7656;
-      border-radius: 8px;
-      background: #fff;
-      padding: 2px;
     }
     .ready-btn {
       width: 100%;
       padding: 13px;
       border-radius: 10px;
       border: 2px solid var(--ink);
-      background: var(--gold);
+      background: var(--sage);
       color: var(--ink);
       font-weight: 900;
       letter-spacing: 0.14em;
       font-size: 1rem;
     }
-    .layout-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .layout-card {
-      background: #3a2f25;
-      border: 2px solid #5c4a3a;
+      background: #36291e;
+      border: 2px solid #6b5440;
       border-radius: 14px;
       padding: 14px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
-    .layout-card.selected { border-color: var(--gold); background: #4b3c2f; }
+    .layout-card.selected { border-color: var(--cream); background: #5a4634; }
     .mini-1x4 {
-      width: 58px;
-      height: 150px;
-      border: 3px solid var(--cream);
-      display: grid;
-      grid-template-rows: repeat(4, 1fr);
-      gap: 4px;
-      padding: 4px;
+      width: 56px; height: 144px; border: 3px solid var(--cream);
+      display: grid; grid-template-rows: repeat(4, 1fr); gap: 4px; padding: 4px;
     }
     .mini-2x3 {
-      width: 112px;
-      height: 120px;
-      border: 3px solid var(--cream);
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      grid-template-rows: repeat(3, 1fr);
-      gap: 4px;
-      padding: 4px;
+      width: 112px; height: 120px; border: 3px solid var(--cream);
+      display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, 1fr); gap: 4px; padding: 4px;
     }
     .mini-1x4 div, .mini-2x3 div { background: rgba(244,234,216,0.35); border-radius: 2px; }
     .pack-card {
-      background: #3a2f25;
-      border: 2px solid #5c4a3a;
+      background: #36291e;
+      border: 2px solid #6b5440;
       border-radius: 14px;
       padding: 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
     }
-    .pack-card.selected { border-color: var(--gold); }
-    .swatches-row { display: flex; gap: 4px; flex-wrap: wrap; max-width: 130px; }
-    .swatches-row span { width: 16px; height: 24px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.25); }
-    .frames-carousel {
+    .pack-card.selected { border-color: var(--cream); background: #5a4634; }
+    .swatches { display: flex; gap: 4px; }
+    .swatches span { width: 16px; height: 26px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.25); }
+    .carousel {
       display: flex;
-      gap: 12px;
+      gap: 10px;
       overflow-x: auto;
-      padding-bottom: 8px;
+      padding-bottom: 6px;
       scroll-snap-type: x mandatory;
     }
     .frame-item {
-      min-width: 136px;
+      min-width: 132px;
       scroll-snap-align: center;
-      border-radius: 14px;
-      padding: 10px;
+      background: #36291e;
       border: 3px solid transparent;
+      border-radius: 14px;
+      padding: 8px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      background: #3a2f25;
+      gap: 6px;
     }
-    .frame-item.selected { border-color: var(--gold); }
-    .frame-preview {
-      height: 210px;
+    .frame-item.selected { border-color: var(--cream); }
+    .frame-mock {
+      height: 215px;
       border-radius: 10px;
       padding: 8px;
       display: flex;
       flex-direction: column;
       gap: 6px;
-      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
     }
-    .frame-slot { flex: 1; background: rgba(255,255,255,0.85); border-radius: 5px; }
-    .dots-nav { display: flex; justify-content: center; gap: 6px; }
-    .dots-nav span { width: 7px; height: 7px; border-radius: 50%; background: #6b5848; }
-    .dots-nav span.active { background: var(--gold); }
-    .booth-meta {
+    .frame-mock .slot { flex: 1; background: rgba(255,255,255,0.86); border-radius: 5px; }
+    .frame-mock.gingham {
+      background-image:
+        linear-gradient(90deg, rgba(185,55,55,0.35) 50%, transparent 50%),
+        linear-gradient(rgba(185,55,55,0.35) 50%, transparent 50%);
+      background-size: 20px 20px;
+      background-color: #fff6f4;
+    }
+    .booth-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
       font-size: 0.85rem;
-      font-weight: 800;
+      font-weight: 900;
     }
-    .single-stage {
+    .dual-box {
       position: relative;
-      background: #140f0b;
-      padding: 8px;
+      background: #2f2319;
+      border: 2px dashed var(--cream);
       border-radius: 14px;
-      border: 2px solid var(--gold);
+      padding: 8px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
       aspect-ratio: 4 / 3;
       overflow: hidden;
     }
-    .single-stage video, .single-stage canvas {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+    .pane {
+      position: relative;
       border-radius: 8px;
-      display: block;
+      overflow: hidden;
+      background: #3b2d21;
+    }
+    .pane video, .pane canvas {
+      width: 100%; height: 100%; object-fit: cover; display: block;
     }
     .mirror { transform: scaleX(-1); }
-    .prop-badge {
+    .name-tag {
       position: absolute;
-      top: 14px;
+      bottom: 6px;
+      left: 6px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 900;
+      color: #fff;
+    }
+    .name-tag.a { background: var(--rose); }
+    .name-tag.b { background: #c59b52; }
+    .prop-overlay {
+      position: absolute;
+      top: 12px;
       left: 50%;
       transform: translateX(-50%);
-      font-size: 2.4rem;
+      font-size: 2.3rem;
       z-index: 4;
       pointer-events: none;
     }
-    .countdown-overlay {
+    .countdown {
       position: absolute;
       inset: 0;
       display: none;
@@ -281,140 +284,103 @@
       z-index: 5;
       pointer-events: none;
     }
-    .flash-overlay {
-      position: absolute;
-      inset: 0;
-      background: #fff;
-      opacity: 0;
-      pointer-events: none;
-      z-index: 6;
-      transition: opacity 0.12s;
+    .flash {
+      position: absolute; inset: 0; background: #fff; opacity: 0;
+      pointer-events: none; z-index: 6; transition: opacity 0.12s;
     }
-    .automat-bar {
-      background: var(--cream);
-      color: var(--ink);
-      border-radius: 10px;
-      padding: 8px 10px;
-      text-align: center;
-      font-size: 0.76rem;
-      font-weight: 800;
+    .automat-strip {
+      background: var(--cream); color: var(--ink);
+      border-radius: 10px; padding: 7px 10px; text-align: center;
+      font-size: 0.74rem; font-weight: 900;
     }
-    .tool-row {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-      align-items: center;
+    .ready-pill {
+      align-self: center;
+      background: #2f2319; border: 1px solid #755d47;
+      border-radius: 999px; padding: 4px 12px; font-size: 0.74rem; font-weight: 800;
+      color: var(--sage);
     }
-    .prop-btn {
-      min-width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: 2px solid #6b5644;
-      background: #3a2f25;
-      color: #fff;
-      font-size: 1.1rem;
-      flex-shrink: 0;
+    .tools-row {
+      display: flex; gap: 7px; overflow-x: auto; align-items: center; padding-bottom: 3px;
     }
-    .prop-btn.active { border-color: var(--gold); background: #5a4635; }
-    .strip-wrap {
-      background: #1a140f;
-      border-radius: 16px;
-      padding: 10px;
-      display: flex;
-      justify-content: center;
-      border: 1.5px solid #594838;
+    .circle-btn {
+      min-width: 42px; height: 42px; border-radius: 50%;
+      border: 2px solid #8a7058; background: #36291e; color: #fff;
+      font-size: 1.05rem; flex-shrink: 0;
+    }
+    .circle-btn.active { border-color: var(--cream); background: #6b5440; }
+    .strip-preview {
+      background: #2a2017; border-radius: 16px; padding: 10px;
+      display: flex; justify-content: center; border: 1px solid #6b5440;
     }
     canvas#finalCanvas {
-      width: 100%;
-      max-width: 300px;
-      height: auto;
-      border-radius: 10px;
-      touch-action: none;
+      width: 100%; max-width: 280px; height: auto; border-radius: 10px; touch-action: none;
     }
-    .shots-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
+    .shots-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
     .shot-tile {
-      position: relative;
-      aspect-ratio: 4 / 3;
-      border-radius: 8px;
-      overflow: hidden;
-      border: 2px solid transparent;
+      aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; border: 2px solid transparent;
     }
-    .shot-tile.used { border-color: var(--gold); }
+    .shot-tile.used { border-color: var(--cream); }
     .shot-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .mode-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .stickers-tray { display: flex; gap: 8px; overflow-x: auto; padding: 6px 0; }
+    .filter-mini-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .filter-mini {
+      background: #36291e; border: 2px solid #6b5440; border-radius: 10px;
+      padding: 6px 4px; text-align: center; font-size: 0.72rem; font-weight: 800;
+    }
+    .filter-mini.selected { border-color: var(--cream); background: var(--cream); color: var(--ink); }
+    .tabs-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .stickers-row { display: flex; gap: 8px; overflow-x: auto; padding: 4px 0; }
     .sticker-chip {
-      background: #3d3126;
-      border: 1.5px solid #6b5644;
-      border-radius: 12px;
-      padding: 8px 12px;
-      font-size: 1.2rem;
-      flex-shrink: 0;
+      background: #36291e; border: 1.5px solid #8a7058; border-radius: 12px;
+      padding: 7px 11px; font-size: 1.2rem; flex-shrink: 0;
     }
-    .footer-actions { display: flex; gap: 8px; margin-top: auto; }
-    .btn-primary {
-      flex: 1;
-      padding: 12px;
-      border-radius: 12px;
-      border: none;
-      background: var(--gold);
-      color: var(--ink);
-      font-weight: 900;
+    .footer-row { display: flex; gap: 8px; margin-top: auto; }
+    .btn-gold {
+      flex: 1; padding: 12px; border-radius: 12px; border: none;
+      background: var(--gold); color: var(--ink); font-weight: 900; font-size: 0.9rem;
     }
-    .btn-secondary {
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1.5px solid #6b5644;
-      background: #3a2f25;
-      color: var(--cream);
-      font-weight: 800;
+    .btn-dark {
+      padding: 12px 14px; border-radius: 12px; border: 1.5px solid #8a7058;
+      background: #36291e; color: var(--cream); font-weight: 800; font-size: 0.85rem;
     }
-    .hint { font-size: 0.78rem; color: #cbb9a4; text-align: center; }
   </style>
 </head>
 <body>
   <div class="phone">
     <div class="topbar">
-      <button type="button" class="nav-btn" data-action="back">← back</button>
-      <span id="stepLabel">1/6 • START</span>
-      <button type="button" class="nav-btn" data-action="upload">+ photos</button>
+      <button type="button" class="pill-btn" id="backBtn">← back</button>
+      <span id="stepTitle">1/6 • START</span>
+      <button type="button" class="pill-btn" id="uploadBtn">+ photos</button>
       <input type="file" id="fileInput" accept="image/*" multiple style="display:none;" />
     </div>
 
     <!-- 1. START -->
     <section class="screen active" id="screen-start">
-      <div class="hero-title">Photo booth</div>
-      <div class="ticket-box">
-        <input class="name-input" id="noteInput" value="Sweet moments ★" maxlength="24" placeholder="Note on strip..." />
+      <div class="title-big">FREE online photobooth<br/>with your bestie!!</div>
+      <div class="ticket">
+        <input type="text" class="note-input" id="noteInput" value="Photo booth" maxlength="24" />
         <div class="dots" id="colorDots">
-          <div class="dot active" data-col="#e6c88a" style="background:#e6c88a;"></div>
-          <div class="dot" data-col="#d95c5c" style="background:#d95c5c;"></div>
+          <div class="dot active" data-col="#8da072" style="background:#8da072;"></div>
+          <div class="dot" data-col="#d96b6b" style="background:#d96b6b;"></div>
+          <div class="dot" data-col="#d9c39b" style="background:#d9c39b;"></div>
           <div class="dot" data-col="#e8a4b8" style="background:#e8a4b8;"></div>
           <div class="dot" data-col="#9ec5d6" style="background:#9ec5d6;"></div>
           <div class="dot" data-col="#c5b4e3" style="background:#c5b4e3;"></div>
-          <div class="dot" data-col="#a8d5ba" style="background:#a8d5ba;"></div>
           <div class="dot" data-col="#f4b886" style="background:#f4b886;"></div>
           <div class="dot" data-col="#2b2623" style="background:#2b2623;"></div>
           <div class="dot" data-col="#fffaf0" style="background:#fffaf0;"></div>
         </div>
         <div class="color-row">
           <span>Custom color</span>
-          <input type="color" id="customColor" value="#e6c88a" />
+          <input type="color" id="customColor" value="#8da072" />
         </div>
-        <button type="button" class="ready-btn" data-action="next">START ▷</button>
+        <button type="button" class="ready-btn" id="startBtn">READY ▷</button>
       </div>
-      <div class="hint">Single camera or upload photos from your device</div>
     </section>
 
     <!-- 2. LAYOUT -->
     <section class="screen" id="screen-layout">
-      <div class="hero-title">Choose your layout</div>
-      <div class="layout-grid">
+      <div class="title-big">Choose your layout</div>
+      <div class="grid-2">
         <div class="layout-card selected" data-layout="1x4">
           <div class="mini-1x4"><div></div><div></div><div></div><div></div></div>
           <strong>1 × 4</strong>
@@ -424,156 +390,154 @@
           <strong>2 × 3</strong>
         </div>
       </div>
-      <div class="footer-actions">
-        <button type="button" class="btn-primary" data-action="next">NEXT ▷</button>
+      <div class="footer-row">
+        <button type="button" class="btn-gold" id="toPacksBtn">NEXT ▷</button>
       </div>
     </section>
 
-    <!-- 3. THEME PACK -->
+    <!-- 3. PACKS -->
     <section class="screen" id="screen-packs">
-      <div class="hero-title">PICK A THEME PACK</div>
-      <div class="pack-card selected" data-pack="simple">
-        <div><strong>Simple</strong><div class="hint">ALL COLORS • 11</div></div>
-        <div class="swatches-row">
-          <span style="background:#e6c88a;"></span>
-          <span style="background:#d95c5c;"></span>
-          <span style="background:#e8a4b8;"></span>
-          <span style="background:#9ec5d6;"></span>
-          <span style="background:#c5b4e3;"></span>
-          <span style="background:#a8d5ba;"></span>
-          <span style="background:#f4b886;"></span>
-          <span style="background:#2b2623;"></span>
+      <div class="sub-pill">COLLAGE THEMES</div>
+      <div class="pack-card selected" data-pack="collage">
+        <div><strong>Collage</strong><div style="font-size:0.75rem;color:#d6c4ae;">BISTRO • DARLING • 13</div></div>
+        <div class="swatches">
+          <span style="background:#b93737;"></span>
+          <span style="background:#5d2434;"></span>
+          <span style="background:#8da072;"></span>
         </div>
       </div>
       <div class="pack-card" data-pack="patterns">
-        <div><strong>Patterns</strong><div class="hint">PRINTS • SCENES • 11</div></div>
-        <div class="swatches-row">
+        <div><strong>Patterns</strong><div style="font-size:0.75rem;color:#d6c4ae;">PRINTS • SCENES • 11</div></div>
+        <div class="swatches">
           <span style="background:#f6e8d5;"></span>
           <span style="background:#c9a68a;"></span>
-          <span style="background:#8a9b8e;"></span>
+          <span style="background:#4e6473;"></span>
         </div>
       </div>
-      <div class="pack-card" data-pack="collage">
-        <div><strong>Collage</strong><div class="hint">THEMED LAYOUTS • 13</div></div>
-        <div class="swatches-row">
-          <span style="background:#6b2d3b;"></span>
-          <span style="background:#8ca38b;"></span>
-          <span style="background:#556b7d;"></span>
+      <div class="pack-card" data-pack="simple">
+        <div><strong>Simple</strong><div style="font-size:0.75rem;color:#d6c4ae;">ALL COLORS • 11</div></div>
+        <div class="swatches">
+          <span style="background:#e6c88a;"></span>
+          <span style="background:#e8a4b8;"></span>
+          <span style="background:#151515;"></span>
         </div>
       </div>
-      <div class="footer-actions">
-        <button type="button" class="btn-primary" data-action="next">NEXT ▷</button>
+      <div class="footer-row">
+        <button type="button" class="btn-gold" id="toFramesBtn">NEXT ▷</button>
       </div>
     </section>
 
     <!-- 4. FRAMES -->
     <section class="screen" id="screen-frames">
-      <div class="hero-title">Pick your fav frames! 🩷</div>
-      <div class="frames-carousel" id="framesCarousel"></div>
-      <div class="dots-nav" id="frameDots"></div>
-      <div class="footer-actions">
-        <button type="button" class="btn-primary" data-action="next">NEXT ▷</button>
+      <div class="sub-pill">◁ PACKS</div>
+      <div class="title-big">Pick your fav frames! 🩷</div>
+      <div class="carousel" id="framesCarousel"></div>
+      <div class="footer-row">
+        <button type="button" class="btn-gold" id="toBoothBtn">NEXT ▷</button>
       </div>
     </section>
 
     <!-- 5. BOOTH -->
     <section class="screen" id="screen-booth">
-      <div class="booth-meta">
-        <span id="shotProgress">0 / 4</span>
-        <span id="camStatus">Ready</span>
+      <div class="booth-head">
+        <span id="shotCountText">0 / 4</span>
+        <span>Photobooth</span>
+        <span id="camStateText">Ready</span>
       </div>
-      <div class="single-stage">
-        <video id="videoCam" playsinline autoplay muted class="mirror" style="display:none;"></video>
-        <canvas id="fallbackCanvas" width="640" height="480"></canvas>
-        <div class="prop-badge" id="propBadge"></div>
-        <div class="countdown-overlay" id="countdown">3</div>
-        <div class="flash-overlay" id="flash"></div>
+      <div class="dual-box">
+        <div class="pane">
+          <video id="videoA" playsinline autoplay muted class="mirror" style="display:none;"></video>
+          <canvas id="canvasA" width="320" height="240"></canvas>
+          <span class="name-tag a">You</span>
+        </div>
+        <div class="pane">
+          <video id="videoB" playsinline autoplay muted class="mirror" style="display:none;"></video>
+          <canvas id="canvasB" width="320" height="240"></canvas>
+          <span class="name-tag b">Pose</span>
+        </div>
+        <div class="prop-overlay" id="propOverlay"></div>
+        <div class="countdown" id="countdown">3</div>
+        <div class="flash" id="flash"></div>
       </div>
-      <div class="automat-bar">PHOTO AUTOMAT — look at lens • hold your pose</div>
-
-      <div class="tool-row">
-        <button type="button" class="nav-btn" data-action="cam-toggle" id="camToggleBtn">Camera On</button>
-        <button type="button" class="nav-btn" data-action="flip">Flip</button>
-        <button type="button" class="prop-btn active" data-prop="none">✕</button>
-        <button type="button" class="prop-btn" data-prop="hearts">🩷</button>
-        <button type="button" class="prop-btn" data-prop="ears">🐰</button>
-        <button type="button" class="prop-btn" data-prop="stars">✦</button>
-        <button type="button" class="prop-btn" data-prop="glasses">🕶️</button>
+      <div class="automat-strip">PHOTO AUTOMAT — step in • look at lens • do not move</div>
+      <div class="ready-pill">● READY</div>
+      <div class="tools-row">
+        <button type="button" class="pill-btn" id="camBtn">Camera</button>
+        <button type="button" class="pill-btn" id="flipBtn">Flip</button>
+        <button type="button" class="circle-btn active" data-prop="none">✕</button>
+        <button type="button" class="circle-btn" data-prop="glasses">🕶️</button>
+        <button type="button" class="circle-btn" data-prop="ears">🐰</button>
+        <button type="button" class="circle-btn" data-prop="hearts">🩷</button>
+        <button type="button" class="circle-btn" data-prop="stars">✦</button>
       </div>
-
-      <div class="footer-actions">
-        <button type="button" class="btn-secondary" data-action="snap-one">Snap 1</button>
-        <button type="button" class="btn-primary" data-action="auto-session">Start Session ▶</button>
+      <div class="footer-row">
+        <button type="button" class="btn-dark" id="snapOneBtn">Snap 1</button>
+        <button type="button" class="btn-gold" id="startSessionBtn">Start Session ▶</button>
       </div>
     </section>
 
-    <!-- 6. EDIT & SAVE -->
+    <!-- 6. EDIT -->
     <section class="screen" id="screen-edit">
-      <div class="booth-meta">
+      <div class="booth-head">
         <span>Pick &amp; decorate</span>
-        <span id="pickedLabel">0 / 4</span>
+        <span id="clockText">04:31</span>
       </div>
-      <div class="strip-wrap">
+      <div class="strip-preview">
         <canvas id="finalCanvas" width="420" height="980"></canvas>
       </div>
       <div class="shots-grid" id="shotsGrid"></div>
-
-      <div class="tool-row" id="filterRow">
-        <button type="button" class="nav-btn selected" data-filter="original">ORIGINAL</button>
-        <button type="button" class="nav-btn" data-filter="mono">MONO</button>
-        <button type="button" class="nav-btn" data-filter="peach">PEACH</button>
-        <button type="button" class="nav-btn" data-filter="automat">AUTOMAT</button>
+      <div class="filter-mini-row" id="filterRow">
+        <div class="filter-mini selected" data-filter="original">ORIGINAL</div>
+        <div class="filter-mini" data-filter="mono">MONO</div>
+        <div class="filter-mini" data-filter="retro">RETRO</div>
+        <div class="filter-mini" data-filter="film">FILM</div>
       </div>
-
-      <div class="mode-tabs">
-        <button type="button" class="btn-secondary" data-action="tab-stickers">Stickers</button>
-        <button type="button" class="btn-secondary" data-action="tab-draw">Draw</button>
+      <div class="tabs-2">
+        <button type="button" class="btn-dark" id="stickersTab">Stickers</button>
+        <button type="button" class="btn-dark" id="drawTab">Draw</button>
       </div>
-      <div class="stickers-tray" id="stickersTray">
-        <div class="sticker-chip" data-st="🩷">🩷</div>
-        <div class="sticker-chip" data-st="🌸">🌸</div>
+      <div class="stickers-row" id="stickersRow">
         <div class="sticker-chip" data-st="🐰">🐰</div>
+        <div class="sticker-chip" data-st="🧸">🧸</div>
         <div class="sticker-chip" data-st="🐶">🐶</div>
-        <div class="sticker-chip" data-st="✦">✦</div>
-        <div class="sticker-chip" data-st="🎀">🎀</div>
+        <div class="sticker-chip" data-st="🩷">🩷</div>
         <div class="sticker-chip" data-st="💌">💌</div>
+        <div class="sticker-chip" data-st="✦">✦</div>
       </div>
-
-      <div class="footer-actions">
-        <button type="button" class="btn-secondary" data-action="undo">Undo</button>
-        <button type="button" class="btn-primary" data-action="download">SAVE PNG</button>
+      <div class="footer-row">
+        <button type="button" class="btn-dark" id="undoBtn">Undo</button>
+        <button type="button" class="btn-gold" id="saveBtn">NEXT / SAVE</button>
       </div>
     </section>
   </div>
 
   <script>
     const screens = ["start", "layout", "packs", "frames", "booth", "edit"];
-    let stepIdx = 0;
-    let layoutMode = "1x4";
-    let selectedFrame = 0;
-    let themeColor = "#e6c88a";
+    let step = 0;
+    let layout = "1x4";
+    let frameIdx = 0;
     let facing = "user";
     let stream = null;
-    let camLive = false;
-    let activeProp = "none";
-    let activeFilter = "original";
+    let camOn = false;
+    let prop = "none";
+    let filterMode = "original";
     let drawMode = false;
-    let isDrawing = false;
+    let drawing = false;
     let shots = [];
-    let chosenIndices = [];
-    let stickersPlaced = [];
+    let picked = [];
+    let stickers = [];
     let strokes = [];
-    let currentStroke = [];
+    let curStroke = [];
     let busy = false;
-    let tick = 0;
+    let sec = 271;
 
     const FRAMES = [
+      { name: "bistro", bg: "#fff6f4", border: "#b93737", slot: "#ffffff", gingham: true },
+      { name: "darling", bg: "#f9e8ec", border: "#6b2232", slot: "#ffffff", gingham: true },
       { name: "orchid", bg: "#5d2434", border: "#e7b8c8", slot: "#fff4f7" },
+      { name: "shutter", bg: "#d8dee6", border: "#2b2623", slot: "#ffffff" },
+      { name: "scrapbook", bg: "#efe5d6", border: "#8c6d53", slot: "#fffaf0" },
       { name: "jade", bg: "#5b7c69", border: "#d8eadc", slot: "#f5fbf6" },
-      { name: "gallery", bg: "#4e6473", border: "#e2d4b7", slot: "#faf5ea" },
-      { name: "bloom", bg: "#e8c8d2", border: "#ffffff", slot: "#fff9fb" },
-      { name: "shutter", bg: "#2b2623", border: "#d8c298", slot: "#f4ead8" },
-      { name: "scrapbook", bg: "#8c6d53", border: "#f4ead8", slot: "#fffaf0" },
       { name: "rose", bg: "#e8a4b8", border: "#ffffff", slot: "#fff6f9" },
       { name: "sky", bg: "#79a9c4", border: "#eaf6fc", slot: "#f4fafe" },
       { name: "mint", bg: "#78b396", border: "#e8f8f0", slot: "#f5fcf8" },
@@ -583,32 +547,18 @@
 
     const $ = (id) => document.getElementById(id);
     const sleep = (ms) => new Promise(r => setTimeout(r, ms));
-    const propIcon = (p) => p === "hearts" ? "🩷" : p === "ears" ? "🐰" : p === "stars" ? "✦" : p === "glasses" ? "🕶️" : "";
-    const neededCount = () => layoutMode === "1x4" ? 4 : 6;
+    const needCount = () => layout === "1x4" ? 4 : 6;
+    const propEmoji = (p) => p === "glasses" ? "🕶️" : p === "ears" ? "🐰" : p === "hearts" ? "🩷" : p === "stars" ? "✦" : "";
 
-    function applyThemeColor(col) {
-      themeColor = col;
-      document.documentElement.style.setProperty("--gold", col);
-      const btn = document.querySelector(".ready-btn");
-      if (btn) btn.style.background = col;
-      $("customColor").value = /^#[0-9a-fA-F]{6}$/.test(col) ? col : "#e6c88a";
-    }
-
-    function paintFallback(seed = 0) {
-      const c = $("fallbackCanvas");
-      const ctx = c.getContext("2d");
-      const w = c.width, h = c.height;
-      ctx.fillStyle = "#f4ead8";
-      ctx.fillRect(0, 0, w, h);
-      const yOff = Math.sin(tick * 0.06 + seed) * 8;
-      ctx.fillStyle = "#241d17";
-      ctx.font = "900 32px sans-serif";
-      ctx.textAlign = "center";
-      ctx.fillText("Photo booth", w / 2, h * 0.46 + yOff);
-      ctx.fillStyle = "#6b5644";
-      ctx.font = "700 18px sans-serif";
-      ctx.fillText("Demadagash.love", w / 2, h * 0.58 + yOff * 0.5);
-    }
-
-    setInterval(() => {
-     
+    function go(i) {
+      step = Math.max(0, Math.min(screens.length - 1, i));
+      screens.forEach((s, idx) => $("screen-" + s).classList.toggle("active", idx === step));
+      $("stepTitle").textContent = `${step + 1}/6 • ${screens[step].toUpperCase()}`;
+      if (screens[step] === "frames") renderFrames();
+      if (screens[step] === "booth") {
+        $("shotCountText").textContent = `${shots.length} / ${needCount()}`;
+        drawPreviewPanes(0);
+      }
+      if (screens[step] === "edit") {
+        renderShots();
+        re
