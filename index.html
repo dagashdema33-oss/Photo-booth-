@@ -14,7 +14,7 @@
     :root {
       --bg: #241d17;
       --cream: #f4ead8;
-      --gold: #d8c298;
+      --gold: #e6c88a;
       --ink: #1e1812;
     }
     body {
@@ -47,20 +47,22 @@
       border-bottom: 1px solid #4a3b2e;
       font-size: 0.85rem;
       font-weight: 700;
+      position: relative;
+      z-index: 10;
     }
-    button {
+    button, .dot, .layout-card, .pack-card, .frame-item, .shot-tile, .sticker-chip {
       touch-action: manipulation;
       user-select: none;
+      cursor: pointer;
     }
     .nav-btn {
       background: #3b2f24;
       color: var(--cream);
       border: 1px solid #6b5644;
       border-radius: 999px;
-      padding: 6px 12px;
+      padding: 7px 12px;
       font-size: 0.78rem;
       font-weight: 700;
-      cursor: pointer;
     }
     .nav-btn.selected {
       background: var(--gold);
@@ -73,6 +75,8 @@
       padding: 16px;
       flex-direction: column;
       gap: 14px;
+      position: relative;
+      z-index: 1;
     }
     .screen.active { display: flex; }
     .hero-title {
@@ -97,7 +101,7 @@
     .name-input {
       width: 100%;
       text-align: center;
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       font-weight: 800;
       padding: 10px 12px;
       border-radius: 10px;
@@ -105,27 +109,50 @@
       background: #fffaf0;
       color: var(--ink);
     }
-    .dots { display: flex; gap: 12px; }
+    .dots {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
     .dot {
-      width: 40px;
-      height: 40px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       border: 3px solid #fff;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-      cursor: pointer;
-      touch-action: manipulation;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.25);
+    }
+    .dot.active {
+      outline: 3px solid var(--ink);
+      transform: scale(1.08);
+    }
+    .color-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+    .color-row input[type="color"] {
+      width: 64px;
+      height: 36px;
+      border: 2px solid #8e7656;
+      border-radius: 8px;
+      background: #fff;
+      padding: 2px;
     }
     .ready-btn {
       width: 100%;
-      padding: 12px;
+      padding: 13px;
       border-radius: 10px;
       border: 2px solid var(--ink);
-      background: #e6c88a;
+      background: var(--gold);
       color: var(--ink);
       font-weight: 900;
       letter-spacing: 0.14em;
       font-size: 1rem;
-      cursor: pointer;
     }
     .layout-grid {
       display: grid;
@@ -137,12 +164,10 @@
       border: 2px solid #5c4a3a;
       border-radius: 14px;
       padding: 14px;
-      cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 10px;
-      touch-action: manipulation;
     }
     .layout-card.selected { border-color: var(--gold); background: #4b3c2f; }
     .mini-1x4 {
@@ -170,16 +195,14 @@
       border: 2px solid #5c4a3a;
       border-radius: 14px;
       padding: 12px;
-      cursor: pointer;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      touch-action: manipulation;
     }
     .pack-card.selected { border-color: var(--gold); }
-    .swatches-row { display: flex; gap: 4px; }
-    .swatches-row span { width: 18px; height: 28px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.25); }
+    .swatches-row { display: flex; gap: 4px; flex-wrap: wrap; max-width: 130px; }
+    .swatches-row span { width: 16px; height: 24px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.25); }
     .frames-carousel {
       display: flex;
       gap: 12px;
@@ -188,21 +211,19 @@
       scroll-snap-type: x mandatory;
     }
     .frame-item {
-      min-width: 140px;
+      min-width: 136px;
       scroll-snap-align: center;
       border-radius: 14px;
       padding: 10px;
       border: 3px solid transparent;
-      cursor: pointer;
       display: flex;
       flex-direction: column;
       gap: 8px;
       background: #3a2f25;
-      touch-action: manipulation;
     }
     .frame-item.selected { border-color: var(--gold); }
     .frame-preview {
-      height: 220px;
+      height: 210px;
       border-radius: 10px;
       padding: 8px;
       display: flex;
@@ -210,7 +231,7 @@
       gap: 6px;
       justify-content: space-between;
     }
-    .frame-slot { flex: 1; background: rgba(255,255,255,0.82); border-radius: 5px; }
+    .frame-slot { flex: 1; background: rgba(255,255,255,0.85); border-radius: 5px; }
     .dots-nav { display: flex; justify-content: center; gap: 6px; }
     .dots-nav span { width: 7px; height: 7px; border-radius: 50%; background: #6b5848; }
     .dots-nav span.active { background: var(--gold); }
@@ -246,7 +267,6 @@
       font-size: 2.4rem;
       z-index: 4;
       pointer-events: none;
-      text-shadow: 0 2px 10px rgba(0,0,0,0.45);
     }
     .countdown-overlay {
       position: absolute;
@@ -294,7 +314,6 @@
       background: #3a2f25;
       color: #fff;
       font-size: 1.1rem;
-      cursor: pointer;
       flex-shrink: 0;
     }
     .prop-btn.active { border-color: var(--gold); background: #5a4635; }
@@ -324,8 +343,6 @@
       border-radius: 8px;
       overflow: hidden;
       border: 2px solid transparent;
-      cursor: pointer;
-      touch-action: manipulation;
     }
     .shot-tile.used { border-color: var(--gold); }
     .shot-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -337,9 +354,7 @@
       border-radius: 12px;
       padding: 8px 12px;
       font-size: 1.2rem;
-      cursor: pointer;
       flex-shrink: 0;
-      touch-action: manipulation;
     }
     .footer-actions { display: flex; gap: 8px; margin-top: auto; }
     .btn-primary {
@@ -350,7 +365,6 @@
       background: var(--gold);
       color: var(--ink);
       font-weight: 900;
-      cursor: pointer;
     }
     .btn-secondary {
       padding: 12px 14px;
@@ -359,7 +373,6 @@
       background: #3a2f25;
       color: var(--cream);
       font-weight: 800;
-      cursor: pointer;
     }
     .hint { font-size: 0.78rem; color: #cbb9a4; text-align: center; }
   </style>
@@ -367,9 +380,9 @@
 <body>
   <div class="phone">
     <div class="topbar">
-      <button type="button" class="nav-btn" id="backBtn">← back</button>
+      <button type="button" class="nav-btn" data-action="back">← back</button>
       <span id="stepLabel">1/6 • START</span>
-      <button type="button" class="nav-btn" id="uploadTrigger">+ photos</button>
+      <button type="button" class="nav-btn" data-action="upload">+ photos</button>
       <input type="file" id="fileInput" accept="image/*" multiple style="display:none;" />
     </div>
 
@@ -378,13 +391,22 @@
       <div class="hero-title">Photo booth</div>
       <div class="ticket-box">
         <input class="name-input" id="noteInput" value="Sweet moments ★" maxlength="24" placeholder="Note on strip..." />
-        <div class="dots">
-          <div class="dot" data-col="#e6c88a" style="background:#e6c88a;"></div>
+        <div class="dots" id="colorDots">
+          <div class="dot active" data-col="#e6c88a" style="background:#e6c88a;"></div>
           <div class="dot" data-col="#d95c5c" style="background:#d95c5c;"></div>
           <div class="dot" data-col="#e8a4b8" style="background:#e8a4b8;"></div>
           <div class="dot" data-col="#9ec5d6" style="background:#9ec5d6;"></div>
+          <div class="dot" data-col="#c5b4e3" style="background:#c5b4e3;"></div>
+          <div class="dot" data-col="#a8d5ba" style="background:#a8d5ba;"></div>
+          <div class="dot" data-col="#f4b886" style="background:#f4b886;"></div>
+          <div class="dot" data-col="#2b2623" style="background:#2b2623;"></div>
+          <div class="dot" data-col="#fffaf0" style="background:#fffaf0;"></div>
         </div>
-        <button type="button" class="ready-btn" id="readyBtn">START ▷</button>
+        <div class="color-row">
+          <span>Custom color</span>
+          <input type="color" id="customColor" value="#e6c88a" />
+        </div>
+        <button type="button" class="ready-btn" data-action="next">START ▷</button>
       </div>
       <div class="hint">Single camera or upload photos from your device</div>
     </section>
@@ -403,7 +425,7 @@
         </div>
       </div>
       <div class="footer-actions">
-        <button type="button" class="btn-primary" id="toPacksBtn">NEXT ▷</button>
+        <button type="button" class="btn-primary" data-action="next">NEXT ▷</button>
       </div>
     </section>
 
@@ -411,12 +433,16 @@
     <section class="screen" id="screen-packs">
       <div class="hero-title">PICK A THEME PACK</div>
       <div class="pack-card selected" data-pack="simple">
-        <div><strong>Simple</strong><div class="hint">SOLID COLORS • 7</div></div>
+        <div><strong>Simple</strong><div class="hint">ALL COLORS • 11</div></div>
         <div class="swatches-row">
-          <span style="background:#f4ead8;"></span>
-          <span style="background:#e8d5d5;"></span>
-          <span style="background:#d5e3e8;"></span>
-          <span style="background:#241d17;"></span>
+          <span style="background:#e6c88a;"></span>
+          <span style="background:#d95c5c;"></span>
+          <span style="background:#e8a4b8;"></span>
+          <span style="background:#9ec5d6;"></span>
+          <span style="background:#c5b4e3;"></span>
+          <span style="background:#a8d5ba;"></span>
+          <span style="background:#f4b886;"></span>
+          <span style="background:#2b2623;"></span>
         </div>
       </div>
       <div class="pack-card" data-pack="patterns">
@@ -436,7 +462,7 @@
         </div>
       </div>
       <div class="footer-actions">
-        <button type="button" class="btn-primary" id="toFramesBtn">NEXT ▷</button>
+        <button type="button" class="btn-primary" data-action="next">NEXT ▷</button>
       </div>
     </section>
 
@@ -446,7 +472,7 @@
       <div class="frames-carousel" id="framesCarousel"></div>
       <div class="dots-nav" id="frameDots"></div>
       <div class="footer-actions">
-        <button type="button" class="btn-primary" id="toBoothBtn">NEXT ▷</button>
+        <button type="button" class="btn-primary" data-action="next">NEXT ▷</button>
       </div>
     </section>
 
@@ -466,8 +492,8 @@
       <div class="automat-bar">PHOTO AUTOMAT — look at lens • hold your pose</div>
 
       <div class="tool-row">
-        <button type="button" class="nav-btn" id="camToggleBtn">Camera On</button>
-        <button type="button" class="nav-btn" id="flipBtn">Flip</button>
+        <button type="button" class="nav-btn" data-action="cam-toggle" id="camToggleBtn">Camera On</button>
+        <button type="button" class="nav-btn" data-action="flip">Flip</button>
         <button type="button" class="prop-btn active" data-prop="none">✕</button>
         <button type="button" class="prop-btn" data-prop="hearts">🩷</button>
         <button type="button" class="prop-btn" data-prop="ears">🐰</button>
@@ -476,8 +502,8 @@
       </div>
 
       <div class="footer-actions">
-        <button type="button" class="btn-secondary" id="snapOneBtn">Snap 1</button>
-        <button type="button" class="btn-primary" id="startAutoBtn">Start Session ▶</button>
+        <button type="button" class="btn-secondary" data-action="snap-one">Snap 1</button>
+        <button type="button" class="btn-primary" data-action="auto-session">Start Session ▶</button>
       </div>
     </section>
 
@@ -500,8 +526,8 @@
       </div>
 
       <div class="mode-tabs">
-        <button type="button" class="btn-secondary" id="tabStickers">Stickers</button>
-        <button type="button" class="btn-secondary" id="tabDraw">Draw</button>
+        <button type="button" class="btn-secondary" data-action="tab-stickers">Stickers</button>
+        <button type="button" class="btn-secondary" data-action="tab-draw">Draw</button>
       </div>
       <div class="stickers-tray" id="stickersTray">
         <div class="sticker-chip" data-st="🩷">🩷</div>
@@ -514,8 +540,8 @@
       </div>
 
       <div class="footer-actions">
-        <button type="button" class="btn-secondary" id="undoBtn">Undo</button>
-        <button type="button" class="btn-primary" id="downloadBtn">SAVE PNG</button>
+        <button type="button" class="btn-secondary" data-action="undo">Undo</button>
+        <button type="button" class="btn-primary" data-action="download">SAVE PNG</button>
       </div>
     </section>
   </div>
@@ -525,6 +551,7 @@
     let stepIdx = 0;
     let layoutMode = "1x4";
     let selectedFrame = 0;
+    let themeColor = "#e6c88a";
     let facing = "user";
     let stream = null;
     let camLive = false;
@@ -546,12 +573,26 @@
       { name: "gallery", bg: "#4e6473", border: "#e2d4b7", slot: "#faf5ea" },
       { name: "bloom", bg: "#e8c8d2", border: "#ffffff", slot: "#fff9fb" },
       { name: "shutter", bg: "#2b2623", border: "#d8c298", slot: "#f4ead8" },
-      { name: "scrapbook", bg: "#8c6d53", border: "#f4ead8", slot: "#fffaf0" }
+      { name: "scrapbook", bg: "#8c6d53", border: "#f4ead8", slot: "#fffaf0" },
+      { name: "rose", bg: "#e8a4b8", border: "#ffffff", slot: "#fff6f9" },
+      { name: "sky", bg: "#79a9c4", border: "#eaf6fc", slot: "#f4fafe" },
+      { name: "mint", bg: "#78b396", border: "#e8f8f0", slot: "#f5fcf8" },
+      { name: "butter", bg: "#e6c88a", border: "#fffaf0", slot: "#fffdf7" },
+      { name: "noir", bg: "#151515", border: "#f4ead8", slot: "#f3f2ee" }
     ];
 
     const $ = (id) => document.getElementById(id);
     const sleep = (ms) => new Promise(r => setTimeout(r, ms));
     const propIcon = (p) => p === "hearts" ? "🩷" : p === "ears" ? "🐰" : p === "stars" ? "✦" : p === "glasses" ? "🕶️" : "";
+    const neededCount = () => layoutMode === "1x4" ? 4 : 6;
+
+    function applyThemeColor(col) {
+      themeColor = col;
+      document.documentElement.style.setProperty("--gold", col);
+      const btn = document.querySelector(".ready-btn");
+      if (btn) btn.style.background = col;
+      $("customColor").value = /^#[0-9a-fA-F]{6}$/.test(col) ? col : "#e6c88a";
+    }
 
     function paintFallback(seed = 0) {
       const c = $("fallbackCanvas");
@@ -570,58 +611,4 @@
     }
 
     setInterval(() => {
-      tick++;
-      if (!camLive && screens[stepIdx] === "booth") paintFallback(0);
-    }, 55);
-
-    function goTo(idx) {
-      stepIdx = Math.max(0, Math.min(screens.length - 1, idx));
-      screens.forEach((s, i) => $("screen-" + s).classList.toggle("active", i === stepIdx));
-      $("stepLabel").textContent = `${stepIdx + 1}/6 • ${screens[stepIdx].toUpperCase()}`;
-      if (screens[stepIdx] === "frames") renderFrames();
-      if (screens[stepIdx] === "booth") {
-        updateShotProgress();
-        paintFallback(0);
-        openCamera(false);
-      }
-      if (screens[stepIdx] === "edit") {
-        renderShotsGrid();
-        renderFinalCanvas();
-      }
-    }
-
-    $("backBtn").onclick = () => goTo(stepIdx - 1);
-    $("readyBtn").onclick = () => goTo(1);
-    $("toPacksBtn").onclick = () => goTo(2);
-    $("toFramesBtn").onclick = () => goTo(3);
-    $("toBoothBtn").onclick = () => goTo(4);
-
-    document.querySelectorAll(".dot").forEach(d => {
-      d.onclick = () => { $("readyBtn").style.background = d.dataset.col; };
-    });
-
-    document.querySelectorAll(".layout-card").forEach(c => {
-      c.onclick = () => {
-        document.querySelectorAll(".layout-card").forEach(x => x.classList.remove("selected"));
-        c.classList.add("selected");
-        layoutMode = c.dataset.layout;
-      };
-    });
-
-    document.querySelectorAll(".pack-card").forEach(c => {
-      c.onclick = () => {
-        document.querySelectorAll(".pack-card").forEach(x => x.classList.remove("selected"));
-        c.classList.add("selected");
-      };
-    });
-
-    function renderFrames() {
-      const car = $("framesCarousel");
-      const dots = $("frameDots");
-      car.innerHTML = "";
-      dots.innerHTML = "";
-      FRAMES.forEach((f, i) => {
-        const item = document.createElement("div");
-        item.className = "frame-item" + (i === selectedFrame ? " selected" : "");
-        item.innerHTML = `
-          <div class
+     
